@@ -1,0 +1,161 @@
+Global Temperature Prediction using Machine Learning
+Student Details
+
+Name: Vardaan Saxena
+Registration Number: 25BCE10012
+Branch: B.Tech Computer Science Engineering
+College: VIT Bhopal University
+
+Project Overview
+
+This project aims to analyze historical global temperature data and build a machine learning model to predict temperature trends. Climate change is a critical global issue, and analyzing temperature variations over time helps in understanding long-term environmental patterns.
+
+In this project, a dataset containing land and ocean temperature records is processed, cleaned, and used to train a Random Forest Regression model. The model predicts the Land and Ocean Average Temperature based on other temperature-related features.
+
+Dataset Information
+
+Dataset Name: Global Temperatures Dataset
+Source: Online GitHub dataset loaded using URL
+Type: Time-series data
+
+Key Columns:
+
+dt → Date
+LandAverageTemperature
+LandMaxTemperature
+LandMinTemperature
+LandAndOceanAverageTemperature
+
+Technologies and Libraries Used
+
+Python – Programming language
+Pandas – Data loading and preprocessing
+NumPy – Numerical computations
+Matplotlib and Seaborn – Data visualization
+Scikit-learn – Machine learning modeling
+
+Detailed Project Workflow
+1 Data Loading
+
+The dataset is directly loaded from an online source using Pandas:
+
+python
+pd.read_csv(url)
+
+This eliminates the need for manual file upload and ensures easy reproducibility.
+
+2 Data Cleaning and Preprocessing
+
+A custom function wrangle() is used for preprocessing:
+
+Removed unnecessary uncertainty columns
+Converted temperature values from Celsius to Fahrenheit
+Converted date column into datetime format
+Extracted Year from date
+Filtered dataset from year greater than or equal to 1850
+Set Year as index
+Removed missing values
+
+This step ensures clean and structured data for model training.
+
+3 Exploratory Data Analysis
+
+Generated a correlation heatmap using Seaborn
+Helps identify relationships between temperature variables
+Strong correlation observed between land temperatures and global averages
+
+4 Feature Selection
+
+Input Features X:
+
+Land Average Temperature
+Land Max Temperature
+Land Min Temperature
+
+Target Variable y:
+
+Land and Ocean Average Temperature
+
+5 Train Test Split
+
+Dataset divided into:
+
+Training Set 75 percent
+Validation Set 25 percent
+
+Ensures proper evaluation of model performance
+
+6 Baseline Model
+
+A simple baseline model is created using mean prediction:
+
+python
+baseline = mean(y_train)
+
+Used to compare model performance
+Error measured using Mean Squared Error
+
+7 Machine Learning Model
+
+A Random Forest Regressor model is used for prediction.
+This model is effective for regression problems and does not require feature scaling.
+
+Model Parameters:
+
+n_estimators = 100
+max_depth = 20
+random_state = 42
+
+8 Model Training
+
+The model is trained using:
+
+python
+model.fit(X_train, y_train)
+
+9 Model Evaluation
+
+Predictions made on validation data
+Performance measured using Mean Squared Error
+
+Random Forest performs better than baseline model
+
+10 Visualization of Results
+
+Scatter plot created:
+
+X axis Actual values
+Y axis Predicted values
+
+Helps visually evaluate model accuracy
+
+Results and Observations
+
+Random Forest model significantly improves prediction accuracy
+Strong relationship between land temperatures and global temperature
+Model performs well but can be further optimized
+
+Project Structure
+
+Global Temperature Project
+main.py or notebook.ipynb
+README.md
+
+Key Learnings
+
+Data preprocessing is crucial for accurate predictions
+Machine learning models require proper evaluation using baseline comparison
+Visualization helps in better understanding of data patterns
+Random Forest is effective for regression problems
+
+Future Improvements
+
+Implement XGBoost or Gradient Boosting
+Apply Hyperparameter Tuning
+Use Time Series Models ARIMA and LSTM
+Include additional environmental factors like CO2 levels and humidity
+
+Conclusion
+
+This project demonstrates the practical application of machine learning in climate data analysis. It highlights how data preprocessing, feature selection, and model evaluation contribute to building an effective predictive model. The project also provides a foundation for further exploration into advanced predictive techniques
+
